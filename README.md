@@ -231,7 +231,7 @@ Flask reads `.env` on startup and injects the Firebase config into the page auto
 
 ## Description of Files and Folders
 1. **static/**:
-   - Contains static assets like images (`background-image.jpg`, `nba-logo.png`) used in the web application.
+   - Contains static assets used in the web application.
 
 2. **templates/**:
    - Contains the main HTML file (`index.html`) for the web interface.
