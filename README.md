@@ -19,7 +19,7 @@ mysql -u root -p < NBA-Data-Hub-SQL.sql
 
 # 3. Configure environment
 cp .env.example .env
-# open .env and fill in DB_* (and FIREBASE_* if you want the chat page - see the Firebase guide below)
+# open .env and fill in DB_* (and FIREBASE_* + ADMIN_EMAIL if you want the chat page - see the Firebase guide below)
 
 # 4. Run
 python3 app.py
@@ -101,6 +101,7 @@ Open `.env` in an editor and fill in:
 | `DB_PASSWORD` | Your MySQL password | Yes |
 | `DB_NAME` | Can stay `basketball_management` | Yes |
 | `FIREBASE_*` (7 values) | From your Firebase project - see the guide below | Only for the Support/Admin chat page |
+| `ADMIN_EMAIL` | The email that gets the Admin Panel view on the Support/Admin chat page - see Step 3 and Step 7 in the Firebase guide below | Only for the Support/Admin chat page |
 
 `.env` is gitignored - your real credentials never get committed. `.env.example` (with placeholder values) is the template that ships in the repo.
 
@@ -202,11 +203,10 @@ These rules mean: the admin account can read/write every conversation thread; ev
 
 ### Step 7 - Point the app at your admin email
 
-The frontend needs to know which logged-in email counts as "admin" (vs. a regular user) - this is a plain string match, not read from `.env`.
+The frontend needs to know which logged-in email counts as "admin" (vs. a regular user). Flask reads this from `.env` and injects it into the page - no HTML editing needed.
 
-1. Open [`templates/index.html`](templates/index.html) and search for `user.email ===`.
-2. Replace the email in that line with the admin email from Step 3.
-3. Make sure it's the exact same email you used in the Realtime Database rules in Step 5.
+1. Open `.env` and set `ADMIN_EMAIL` to the admin email from Step 3.
+2. Make sure it's the exact same email you used in the Realtime Database rules in Step 5.
 
 ### Step 8 - Restart and test
 
@@ -246,7 +246,7 @@ Flask reads `.env` on startup and injects the Firebase config into the page auto
    - Python dependencies (Flask, flask-cors, mysql-connector-python, python-dotenv).
 
 6. **.env.example**:
-   - Template for the environment variables the app needs (MySQL credentials + Firebase config). Copy it to `.env` and fill in your own values - `.env` itself is gitignored and never committed.
+   - Template for the environment variables the app needs (MySQL credentials, Firebase config, and admin email). Copy it to `.env` and fill in your own values - `.env` itself is gitignored and never committed.
 
 7. **firebase-database.rules.json**:
    - Realtime Database security rules to paste into the Firebase Console (Realtime Database -> Rules). Restricts each user/guest to their own chat thread and the admin account to all of them.
