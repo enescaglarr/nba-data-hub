@@ -1,0 +1,12 @@
+{
+  "rules": {
+    "chats": {
+      ".read": "auth != null && auth.token.email === 'mail.enes.caglar@gmail.com'",
+      ".write": "auth != null && auth.token.email === 'mail.enes.caglar@gmail.com'",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    }
+  }
+}
