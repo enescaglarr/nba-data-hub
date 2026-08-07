@@ -35,6 +35,7 @@ FIREBASE_CONFIG = {
 }
 
 ADMIN_EMAIL = os.environ.get("ADMIN_EMAIL", "")
+FIREBASE_CONFIGURED = bool(FIREBASE_CONFIG["apiKey"] and FIREBASE_CONFIG["projectId"])
 
 
 
@@ -49,7 +50,8 @@ def submit_form():
 
 @app.route('/')
 def home():
-    return render_template('index.html', firebase_config=FIREBASE_CONFIG, admin_email=ADMIN_EMAIL)
+    return render_template('index.html', firebase_config=FIREBASE_CONFIG, admin_email=ADMIN_EMAIL,
+                            firebase_configured=FIREBASE_CONFIGURED)
 
 
 @app.route('/add-player', methods=['POST'])
@@ -472,4 +474,4 @@ def add_game():
 
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=True, port=int(os.environ.get("PORT", 8000)))

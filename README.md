@@ -25,7 +25,7 @@ cp .env.example .env
 python3 app.py
 ```
 
-Open `http://127.0.0.1:5000`. A Firebase project is only needed for the Support/Admin chat page - team/player/coach/staff/stadium/game management works without it.
+Open `http://127.0.0.1:8000`. A Firebase project is only needed for the Support/Admin chat page - team/player/coach/staff/stadium/game management works without it.
 
 ---
 
@@ -115,16 +115,16 @@ You should see:
 
 ```
  * Serving Flask app 'app'
- * Running on http://127.0.0.1:5000
+ * Running on http://127.0.0.1:8000
 ```
 
-Open `http://127.0.0.1:5000` in your browser. To stop the server, press `Ctrl+C` in that terminal.
+Open `http://127.0.0.1:8000` in your browser. To stop the server, press `Ctrl+C` in that terminal.
 
 **Troubleshooting:**
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `Address already in use` / `Port 5000 is in use` | Another process (maybe a previous run of `app.py`, or on macOS, AirPlay Receiver) is already bound to port 5000 | Find and stop it: `lsof -i :5000` to see the PID, then `kill <pid>` - or disable AirPlay Receiver in macOS System Settings |
+| `Address already in use` / `Port 8000 is in use` | Another process (maybe a previous run of `app.py`) is already bound to port 8000 | Find and stop it: `lsof -i :8000` to see the PID, then `kill <pid>` - or set a different `PORT` in `.env` |
 | `mysql.connector.errors.OperationalError: MySQL Connection not available` | The single DB connection dropped (idle timeout, DB restarted) | Already handled - `get_cursor()` in `app.py` calls `db.ping(reconnect=True)` before every query, so this should self-heal. If you still see it, confirm MySQL itself is running |
 | `KeyError` on `DB_HOST` / `DB_PASSWORD` etc. at startup | `.env` is missing or incomplete | Make sure you ran `cp .env.example .env` and filled in the `DB_*` values |
 | Everything works except the Support/Admin page | Firebase isn't configured yet | See the Firebase guide below - it's optional and doesn't affect the rest of the app |
@@ -214,7 +214,7 @@ The frontend needs to know which logged-in email counts as "admin" (vs. a regula
 python3 app.py
 ```
 
-Flask reads `.env` on startup and injects the Firebase config into the page automatically - no rebuild step. Reload `http://127.0.0.1:5000`:
+Flask reads `.env` on startup and injects the Firebase config into the page automatically - no rebuild step. Reload `http://127.0.0.1:8000`:
 
 - **As a guest**: click "Continue as Guest", send a message. An automatic acknowledgement should appear shortly after (this comes from the app's code, not a real person).
 - **As admin**: log in with the email/password from Step 3. You should land on the Admin Panel and see the guest's message in the user dropdown.
@@ -231,7 +231,7 @@ Flask reads `.env` on startup and injects the Firebase config into the page auto
 
 ## Description of Files and Folders
 1. **static/**:
-   - Contains static assets used in the web application.
+   - Contains static assets used in the web application, including `background-image.jpg` (Photo by [Markus Spiske](https://unsplash.com/@markusspiske) on [Unsplash](https://unsplash.com/photos/ball-under-basketball-ring-BfphcCvhl6E)).
 
 2. **templates/**:
    - Contains the main HTML file (`index.html`) for the web interface.
