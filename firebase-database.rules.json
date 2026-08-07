@@ -1,8 +1,8 @@
 {
   "rules": {
     "chats": {
-      ".read": "auth != null && auth.token.email === 'mail.enes.caglar@gmail.com'",
-      ".write": "auth != null && auth.token.email === 'mail.enes.caglar@gmail.com'",
+      ".read": "auth != null && auth.token.email === 'YOUR_ADMIN_EMAIL'",
+      ".write": "auth != null && auth.token.email === 'YOUR_ADMIN_EMAIL'",
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
         ".write": "auth != null && auth.uid === $uid"

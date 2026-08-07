@@ -34,6 +34,8 @@ FIREBASE_CONFIG = {
     "appId": os.environ.get("FIREBASE_APP_ID", ""),
 }
 
+ADMIN_EMAIL = os.environ.get("ADMIN_EMAIL", "")
+
 
 
 @app.route('/submit-form', methods=['POST'])
@@ -47,7 +49,7 @@ def submit_form():
 
 @app.route('/')
 def home():
-    return render_template('index.html', firebase_config=FIREBASE_CONFIG)
+    return render_template('index.html', firebase_config=FIREBASE_CONFIG, admin_email=ADMIN_EMAIL)
 
 
 @app.route('/add-player', methods=['POST'])

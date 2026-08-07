@@ -42,6 +42,10 @@
         const auth = getAuth(app);
         const database = getDatabase(app);
 
+        // Injected by Flask from ADMIN_EMAIL in .env (see .env.example) — no
+        // real email is ever hardcoded in this file.
+        const ADMIN_EMAIL = "{{ admin_email }}";
+
         const messagesContainer = document.getElementById('messagesContainer');
         const chatForm = document.getElementById('chatForm');
         const chatMessageInput = document.getElementById('chatMessageInput');
@@ -64,7 +68,7 @@
                     // User is logged in
                     currentUser = user;
 
-                    if (user.email === "mail.enes.caglar@gmail.com") {
+                    if (user.email === ADMIN_EMAIL) {
                         // Admin view
                         supportSection.style.display = "none"; // Hide support form for admin
                         messageDisplayContainer.style.display = "none"; // Hide user message container for admin
