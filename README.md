@@ -8,7 +8,7 @@ For anyone who just wants the commands - see the [Detailed Setup Guide](#detaile
 
 ```bash
 # 1. Clone and install
-git clone <repo-url>
+git clone https://github.com/enescaglarr/NBA-Data-Hub-Project.git
 cd NBA-Data-Hub-Project
 python3 -m venv venv
 source venv/bin/activate   # Windows: venv\Scripts\activate
@@ -46,7 +46,7 @@ On macOS, if MySQL was installed via Homebrew but isn't running: `brew services 
 ### 2. Clone the repo and install Python dependencies
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/enescaglarr/NBA-Data-Hub-Project.git
 cd NBA-Data-Hub-Project
 python3 -m venv venv
 ```
