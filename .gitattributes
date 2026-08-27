@@ -1,0 +1,14 @@
+# GitHub Linguist overrides: this is a Flask + MySQL project.
+# The single Jinja template (with inline CSS/JS) outweighs the Python backend
+# in bytes, so mark frontend folders as vendored so they don't drive stats.
+templates/** linguist-vendored
+static/** linguist-vendored
+
+# Project docs/report — count as documentation, not source.
+NBA-Data-Hub-Report.md linguist-documentation
+NBA-Data-Hub-Report.pdf linguist-documentation
+ERD.png linguist-documentation
+
+# Keep the schema/procedures/triggers counted as SQL (it lives at repo root,
+# outside the vendored folders, but be explicit).
+NBA-Data-Hub-SQL.sql linguist-vendored=false linguist-detectable=true
