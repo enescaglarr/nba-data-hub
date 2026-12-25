@@ -1,7 +1,5 @@
 # NBA Data Hub
 
-**Live demo:** https://enescaglar.com/#/demo/nba — on my [portfolio](https://enescaglar.com).
-
 **NBA Data Hub** is a comprehensive NBA team management system for teams, players, coaches, staff, stadiums, and games. It pairs a MySQL schema (with stored procedures and triggers) with a Flask + Bootstrap web app, plus an optional Firebase-backed support/admin chat page.
 
 ## Quick Start
